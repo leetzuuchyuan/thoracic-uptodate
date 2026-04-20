@@ -1,121 +1,177 @@
-# Drug / target group definitions for tweet and article classification
-# Used by: reporter.py (trend aggregation)
-# Format: group_name: [keyword, ...]  (case-insensitive matching)
+# ============================================================
+# drug_groups.yml — 胸腔科 / 肺癌 / 重症版本
+# 用於報告中的藥物分類標記
+# ============================================================
 
 drug_groups:
-  HER2-targeted:
-    - HER2
-    - trastuzumab
-    - pertuzumab
-    - T-DM1
-    - ado-trastuzumab
+
+  EGFR TKI (1st-2nd gen):
+    - erlotinib
+    - Tarceva
+    - gefitinib
+    - Iressa
+    - afatinib
+    - Gilotrif
+    - dacomitinib
+    - Vizimpro
+
+  EGFR TKI (3rd gen):
+    - osimertinib
+    - Tagrisso
+    - lazertinib
+    - Leclaza
+
+  EGFR Bispecific / EGFR-MET:
+    - amivantamab
+    - Rybrevant
+    - MARIPOSA
+    - PAPILLON
+
+  ALK inhibitors:
+    - alectinib
+    - Alecensa
+    - brigatinib
+    - Alunbrig
+    - lorlatinib
+    - Lorbrena
+    - crizotinib
+    - Xalkori
+    - ceritinib
+    - Zykadia
+    - CROWN
+    - ALEX
+
+  ROS1 inhibitors:
+    - entrectinib
+    - Rozlytrek
+    - crizotinib
+    - repotrectinib
+
+  KRAS G12C inhibitors:
+    - sotorasib
+    - Lumakras
+    - adagrasib
+    - Krazati
+    - CodeBreaK
+    - KRYSTAL
+
+  MET inhibitors:
+    - capmatinib
+    - Tabrecta
+    - tepotinib
+    - Tepmetko
+    - GEOMETRY
+    - VISION
+
+  RET inhibitors:
+    - selpercatinib
+    - Retevmo
+    - pralsetinib
+    - Gavreto
+    - LIBRETTO
+
+  HER2 targeted:
+    - trastuzumab deruxtecan
     - T-DXd
     - Enhertu
-    - trastuzumab deruxtecan
-    - tucatinib
-    - Tukysa
-    - lapatinib
-    - neratinib
-    - margetuximab
-    - DESTINY-Breast
+    - poziotinib
+    - zongertinib
+    - DESTINY-Lung
 
-  CDK4/6 inhibitors:
-    - CDK4/6
-    - CDK4
-    - CDK6
-    - palbociclib
-    - Ibrance
-    - ribociclib
-    - Kisqali
-    - abemaciclib
-    - Verzenio
-    - MONARCH
-    - MONALEESA
-    - PALOMA
-    - NATALEE
+  BRAF/MEK inhibitors:
+    - dabrafenib
+    - Tafinlar
+    - trametinib
+    - Mekinist
 
-  PARP inhibitors:
-    - PARP
-    - olaparib
-    - Lynparza
-    - talazoparib
-    - Talzenna
-    - niraparib
-    - rucaparib
-    - BRCA
-    - OlympiA
+  NTRK inhibitors:
+    - larotrectinib
+    - Vitrakvi
+    - entrectinib
 
-  PI3K/AKT/mTOR:
-    - PI3K
-    - alpelisib
-    - Piqray
-    - AKT
-    - capivasertib
-    - mTOR
-    - everolimus
-    - Afinitor
-    - PIK3CA
-
-  Immunotherapy:
-    - immunotherapy
-    - checkpoint
-    - PD-1
-    - PD-L1
+  Anti-PD-1:
     - pembrolizumab
     - Keytruda
+    - nivolumab
+    - Opdivo
+    - KEYNOTE
+    - CheckMate
+
+  Anti-PD-L1:
     - atezolizumab
     - Tecentriq
-    - TIL
-    - tumor infiltrating lymphocyte
-    - KEYNOTE-522
+    - durvalumab
+    - Imfinzi
+    - IMpower
+    - PACIFIC
+    - POSEIDON
 
-  ADC:
-    - ADC
-    - antibody-drug conjugate
-    - sacituzumab
-    - Trodelvy
-    - datopotamab
-    - Datroway
-    - datopot
-    - TROP2
-    - ASCENT
+  Anti-CTLA-4 combinations:
+    - ipilimumab
+    - Yervoy
+    - tremelimumab
+    - Imjudo
 
-  Endocrine therapy:
-    - endocrine
-    - tamoxifen
-    - aromatase
-    - letrozole
-    - anastrozole
-    - exemestane
-    - fulvestrant
-    - Faslodex
-    - elacestrant
-    - Orserdu
-    - imlunestrant
-    - Inluriyo
-    - ESR1
-    - SERD
-    - EMBER
+  Antibody-Drug Conjugates (ADC):
+    - datopotamab deruxtecan
+    - Dato-DXd
+    - TROPION
+    - patritumab deruxtecan
+    - HER3-DXd
+    - telisotuzumab vedotin
+    - teliso-v
 
-  TNBC:
-    - TNBC
-    - triple negative
-    - triple-negative
-    - capecitabine
+  Chemotherapy backbone:
     - carboplatin
+    - cisplatin
+    - pemetrexed
+    - Alimta
+    - paclitaxel
     - nab-paclitaxel
     - Abraxane
+    - docetaxel
+    - gemcitabine
 
-# Conference / event keywords (used for flagging conference tweets)
+  SCLC regimens:
+    - topotecan
+    - lurbinectedin
+    - Zepzelca
+    - trilaciclib
+    - Cosela
+    - tarlatamab
+    - Imdelltra
+    - DLL3
+
+  Critical care / ARDS interventions:
+    - prone positioning
+    - proning
+    - neuromuscular blockade
+    - cisatracurium
+    - ECMO
+    - VV-ECMO
+    - dexamethasone
+    - methylprednisolone
+    - hydrocortisone
+    - IL-6 inhibitor
+    - tocilizumab
+    - baricitinib
+    - PANTHER
+
 conference_keywords:
-  - ASCO
-  - SABCS
+  - WCLC
   - ESMO
+  - ASCO
   - AACR
-  - ASH
+  - ATS
+  - SCCM
+  - CHEST
+  - IASLC
   - abstract
-  - conference
-  - congress
-  - "#ASCO"
-  - "#SABCS"
+  - "#WCLC"
   - "#ESMO"
+  - "#ASCO"
+  - "#AACR"
+  - "#ATS"
+  - "#SCCM"
+  - plenary
+  - late-breaking

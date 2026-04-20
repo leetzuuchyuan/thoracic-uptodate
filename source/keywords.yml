@@ -1,106 +1,188 @@
-# Breast cancer relevance keywords
-# Used by: webscraper (article filtering & tagging), fetcher (tweet classification)
-# Add / remove terms here to tune what gets captured.
+# ============================================================
+# keywords.yml — 胸腔科 / 肺癌 / 重症版本
+# 用於過濾抓取到的文章是否與領域相關
+# ============================================================
 
-breast_cancer_keywords:
-  # Disease subtypes
-  - breast cancer
-  - breast carcinoma
+thoracic_keywords:
+
+  # ── 肺癌總論 ──────────────────────────────────────────────
+  - lung cancer
+  - NSCLC
+  - non-small cell lung cancer
+  - SCLC
+  - small cell lung cancer
+  - lung adenocarcinoma
+  - squamous cell carcinoma
+  - large cell carcinoma
+  - mesothelioma
+  - malignant pleural mesothelioma
+  - thoracic oncology
+
+  # ── 驅動基因 / 分子標靶 ───────────────────────────────────
+  - EGFR
+  - ALK
+  - ROS1
+  - KRAS G12C
+  - BRAF V600E
+  - MET exon 14
+  - METex14
+  - RET
+  - NTRK
   - HER2
-  - HER2+
-  - HER2-low
-  - HER2-ultralow
-  - TNBC
-  - triple-negative
-  - ER+
-  - HR+
+  - ERBB2
+  - NRG1
+  - FGFR
+  - driver mutation
+  - oncogenic driver
+  - next-generation sequencing
+  - NGS
+  - liquid biopsy
+  - ctDNA
 
-  # HER2-targeted agents
-  - trastuzumab
-  - pertuzumab
-  - T-DM1
-  - T-DXd
-  - Enhertu
-  - trastuzumab deruxtecan
-  - tucatinib
-  - Tukysa
-  - neratinib
-  - margetuximab
+  # ── 標靶藥物 ──────────────────────────────────────────────
+  - osimertinib
+  - Tagrisso
+  - erlotinib
+  - gefitinib
+  - afatinib
+  - dacomitinib
+  - lazertinib
+  - amivantamab
+  - alectinib
+  - brigatinib
+  - lorlatinib
+  - crizotinib
+  - ceritinib
+  - entrectinib
+  - selpercatinib
+  - pralsetinib
+  - capmatinib
+  - tepotinib
+  - sotorasib
+  - adagrasib
+  - dabrafenib
+  - trametinib
+  - larotrectinib
 
-  # ADC
-  - sacituzumab
-  - Trodelvy
-  - datopotamab
-  - Datroway
-  - TROP2
-  - ADC
-
-  # CDK4/6 inhibitors
-  - CDK4/6
-  - palbociclib
-  - Ibrance
-  - ribociclib
-  - Kisqali
-  - abemaciclib
-  - Verzenio
-
-  # PARP inhibitors
-  - PARP
-  - olaparib
-  - Lynparza
-  - talazoparib
-  - Talzenna
-  - BRCA
-
-  # Endocrine / SERD
-  - ESR1
-  - elacestrant
-  - Orserdu
-  - imlunestrant
-  - Inluriyo
-  - fulvestrant
-  - Faslodex
-  - tamoxifen
-  - aromatase inhibitor
-  - letrozole
-  - anastrozole
-  - exemestane
-  - endocrine
-
-  # PI3K/AKT/mTOR
-  - PI3K
-  - PIK3CA
-  - alpelisib
-  - Piqray
-  - capivasertib
-  - AKT
-  - mTOR
-  - everolimus
-
-  # Immunotherapy
-  - PD-L1
-  - PD-1
+  # ── 免疫治療 ──────────────────────────────────────────────
   - pembrolizumab
   - Keytruda
+  - nivolumab
+  - Opdivo
   - atezolizumab
+  - Tecentriq
+  - durvalumab
+  - Imfinzi
+  - ipilimumab
+  - tremelimumab
+  - PD-1
+  - PD-L1
+  - CTLA-4
+  - immune checkpoint inhibitor
+  - ICI
+  - TMB
+  - tumor mutational burden
+  - MSI-H
   - immunotherapy
 
-  # Surgical / staging
-  - lumpectomy
-  - mastectomy
-  - neoadjuvant
-  - adjuvant
-  - mammogram
+  # ── 化學治療 / 抗體藥物複合體 ────────────────────────────
+  - carboplatin
+  - cisplatin
+  - pemetrexed
+  - paclitaxel
+  - nab-paclitaxel
+  - docetaxel
+  - gemcitabine
+  - vinorelbine
+  - antibody-drug conjugate
+  - ADC
+  - datopotamab deruxtecan
+  - Dato-DXd
+  - patritumab deruxtecan
+  - telisotuzumab vedotin
 
-  # Trial names (key ones worth tagging)
-  - DESTINY-Breast
-  - ASCENT
-  - NATALEE
-  - monarchE
-  - MONALEESA
-  - MONARCH
-  - PALOMA
-  - OlympiA
-  - EMBER
-  - KEYNOTE-522
-  - KATHERINE
+  # ── 重要試驗名稱 ──────────────────────────────────────────
+  - KEYNOTE
+  - IMpower
+  - FLAURA
+  - LAURA
+  - ADAURA
+  - MARIPOSA
+  - PAPILLON
+  - CROWN
+  - ALEX
+  - ALESIA
+  - ALTA
+  - GEOMETRY
+  - VISION
+  - LIBRETTO
+  - LOXO
+  - CodeBreaK
+  - KRYSTAL
+  - CheckMate
+  - PACIFIC
+  - POSEIDON
+  - SKYSCRAPER
+  - TROPION
+
+  # ── 重症 / ARDS ───────────────────────────────────────────
+  - ARDS
+  - acute respiratory distress syndrome
+  - mechanical ventilation
+  - ICU
+  - critical care
+  - intensive care
+  - lung-protective ventilation
+  - driving pressure
+  - plateau pressure
+  - PEEP
+  - prone positioning
+  - proning
+  - neuromuscular blockade
+  - ECMO
+  - extracorporeal membrane oxygenation
+  - sepsis
+  - septic shock
+  - vasopressor
+  - norepinephrine
+  - vasopressin
+  - hydrocortisone
+  - corticosteroid
+  - dexamethasone
+  - cytokine storm
+  - hyperinflammatory
+  - hypoinflammatory
+  - subphenotype
+  - phenotype-guided
+  - PANTHER
+  - Berlin definition
+  - global ARDS definition
+  - P/F ratio
+  - SpO2/FiO2
+
+  # ── 胸腔 / 介入 ──────────────────────────────────────────
+  - pleural effusion
+  - thoracentesis
+  - pleurodesis
+  - bronchoscopy
+  - endobronchial ultrasound
+  - EBUS
+  - mediastinoscopy
+  - VATS
+  - lobectomy
+  - pneumonectomy
+  - stereotactic body radiotherapy
+  - SBRT
+  - radiofrequency ablation
+
+  # ── 大會 / 期刊 ──────────────────────────────────────────
+  - WCLC
+  - ESMO
+  - ASCO
+  - AACR
+  - ATS
+  - SCCM
+  - CHEST
+  - abstract
+  - FDA approval
+  - EMA approval
