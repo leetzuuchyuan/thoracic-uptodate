@@ -1,14 +1,35 @@
-# Breast cancer KOL seed accounts
-# Format: one Twitter handle per line (no @)
-tatianapro
-DrAttai
-NancyLinCC
-Hope_Rugo
-DrEricaMayer
-OncoAlert
-DrJoyceOConnell
-drsusanlovemd
-BCRFcure
-palbociclib
-VKMouret
-Mark_Pegram
+# ============================================================
+# seeds.txt — 胸腔科 / 肺癌 / 重症 KOL Twitter 帳號
+# 格式：Twitter handle（不含 @）
+# ============================================================
+
+# ── 肺癌 / 胸腔腫瘤科 KOL ────────────────────────────────
+
+DrBenjaminLevy     # Benjamin Levy, Johns Hopkins — NSCLC, immunotherapy
+DrLecia_Sequist    # Lecia Sequist, MGH — EGFR, lung cancer
+RossThorpe_MD      # Ross Camidge, Colorado — ALK, thoracic oncology
+BenjaminBesseParis # Benjamin Besse, Gustave Roussy — NSCLC
+JackWestMD         # Jack West, City of Hope — lung cancer education
+DrLorenzoPantini   # Lorenzo Pantini — thoracic oncology
+Nathan_Pennell_MD  # Nathan Pennell, Cleveland Clinic — lung cancer
+DrHeatherWakelee   # Heather Wakelee, Stanford — lung cancer, WCLC
+DrChingyiCChang    # Ching-yi Chang — EGFR, Asian NSCLC
+IACThoracic        # IASLC official
+WCLCAnnouncement   # WCLC announcements
+
+# ── 重症醫學 / ARDS KOL ──────────────────────────────────
+
+ClaudinePiCCo      # Claudia Dos Santos, critical care
+DrNiallFerguson    # Niall Ferguson, Toronto — ARDS, mechanical ventilation
+GustaffNordenstedt # critical care
+ARDSnet            # ARDSnet research group
+ICUMedEd           # critical care education
+ScotPilcher        # Scott Pilcher — ICU, ARDS
+MattCharette_MD    # Matt Charette — critical care
+CritCareMed        # Critical Care Medicine journal
+SocCritCareMed     # SCCM official
+ATSPulmonary       # ATS Pulmonary, Critical Care section
+ESICMofficial      # European Society of Intensive Care Medicine
+
+# ── 重症 / 呼吸器 台灣 ───────────────────────────────────
+# 可自行新增台灣胸腔科 / 重症醫師帳號
