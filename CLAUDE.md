@@ -1,173 +1,138 @@
-# CLAUDE.md — Breast Cancer Weekly Report
+CLAUDE.md — Thoracic Weekly Report
+胸腔科 / 肺癌 / 重症 每週治療趨勢報告
 
-## Project Purpose
+Project Purpose
+Auto-generate weekly Markdown reports on thoracic oncology and critical care trends from:
 
-Auto-generate weekly Markdown reports on breast cancer treatment trends from:
-- OpenEvidence MCP (`mcp__openevidence__oe_ask`)
-- PubMed MCP (`mcp__claude_ai_PubMed__search_articles`)
-- ClinicalTrials.gov MCP (`mcp__claude_ai_Clinical_Trials__search_trials`)
-- CrossRef API (via `python main.py journals`)
-- Web news (OncDaily RSS, OncLive/ESMO via Google News RSS)
+PubMed MCP (mcp__claude_ai_PubMed__search_articles)
+ClinicalTrials.gov MCP (mcp__claude_ai_Clinical_Trials__search_trials)
+CrossRef API (via python main.py journals)
+Web news (OncDaily RSS, OncLive / ESMO / JTO / AJRCCM via Google News RSS)
 
----
+Before Writing a New Report
+MANDATORY — do this BEFORE writing a single word of content:
 
-## Before Writing a New Report
-
-**MANDATORY — do this BEFORE writing a single word of content:**
-
-```bash
 # 1. Find the latest report
 PREV=$(ls reports/ -t | head -1)
 echo "Previous report: $PREV"
 
 # 2. Read it fully — note every trial, drug approval, and section topic covered
 # 3. Grep key trial names to see what's already documented
-grep -E "DESTINY-Breast|ASCENT|NATALEE|monarchE|VIKTORIA|EMBER|TROPION|INAVO|SERENA" reports/$PREV
-```
+grep -E "KEYNOTE|IMpower|FLAURA|LAURA|ADAURA|MARIPOSA|PAPILLON|CROWN|CodeBreaK|KRYSTAL|TROPION|DESTINY-Lung|PANTHER|PACIFIC|CheckMate" reports/$PREV
 
 After reading the previous report, answer these before writing:
-- Which trials were already covered with final/mature data? → **skip entirely**
-- Which trials had interim data last week? → include only if new follow-up published
-- Which drug approvals were already documented? → **skip unless label expanded**
 
-**Do NOT repeat** any finding with identical numbers. Mark new follow-up data explicitly: `[更新]` before the subsection heading, and state what changed vs last week.
+Which trials were already covered with final/mature data? → skip entirely
+Which trials had interim data last week? → include only if new follow-up published
+Which drug approvals were already documented? → skip unless label expanded
+Do NOT repeat any finding with identical numbers. Mark new follow-up data explicitly: [更新] before the subsection heading, and state what changed vs last week.
 
-If a section has no genuinely new data this week: write `_本週無新訊號_` and move on.
+If a section has no genuinely new data this week: write _本週無新訊號_ and move on.
 
----
-
-## Report File Naming
-
-```
+Report File Naming
 reports/YYYY-WNN.md
-```
+Use ISO week number: python3 -c "from datetime import date; d=date.today(); print(f'{d.year}-W{d.isocalendar()[1]:02d}')".
 
-Use ISO week number: `python3 -c "from datetime import date; d=date.today(); print(f'{d.year}-W{d.isocalendar()[1]:02d}')"`.
+Report Structure
+Required Sections (繁體中文)
 
----
+# 胸腔科治療趨勢週報 — YYYY-WNN
 
-## Report Structure
-
-### Required Sections (繁體中文)
-
-```
-# 乳癌治療趨勢週報 — YYYY-WNN
-
-> 生成日期：YYYY-MM-DD｜資料來源：...
-> 涵蓋期間：...
+> 生成日期：YYYY-MM-DD｜資料來源：OncLive · OncDaily · JTO · AJRCCM · ESMO · FDA
+> 涵蓋期間：YYYY-MM-DD 至 YYYY-MM-DD
 
 ---
 
 ## 摘要
-（本週五大訊號 — bullet points, concrete numbers）
+（本週五大訊號 — bullet points，含具體數字）
 
-## 一、HER2 靶向治療
-## 二、ADC 在 TNBC
-## 三、HR+/HER2− 內分泌治療
-## 四、CDK4/6 Inhibitor：輔助治療確立
-## 五、PARP Inhibitor 與 BRCA 族群
-## 六、免疫治療 (TNBC)
-## 七、早期乳癌：手術、放療、風險分層
-## 八、進行中高優先試驗追蹤
-## 九、台灣臨床情境備註
-## 十、本週 Key Takeaways
-
-## 十一、蜥蜴LLM 點評
-（OpenEvidence分類：practice-changing vs hypothesis-generating）
+## 一、EGFR 突變 NSCLC
+## 二、ALK / ROS1 / RET / MET 靶向治療
+## 三、KRAS G12C 與其他新興標靶
+## 四、免疫治療（PD-1 / PD-L1）
+## 五、抗體藥物複合體（ADC）
+## 六、小細胞肺癌（SCLC）
+## 七、重症醫學 — ARDS 與機械通氣
+## 八、重症醫學 — Sepsis 與器官衰竭
+## 九、進行中高優先試驗追蹤
+## 十、台灣臨床情境備註
+## 十一、本週 Key Takeaways
 
 ## 十二、媒體動態
-（OncDaily / OncLive / ESMO news table）
+（OncDaily / OncLive / ESMO / IASLC news table）
 
 ## 文獻速報 — CrossRef 期刊
-（LLM-filtered JCO articles）
-```
+（JTO / AJRCCM / Lancet Respir Med 重點文章）
 
-Sections without new data this week should say: `_本週無新訊號_`
+Sections without new data this week should say: _本週無新訊號_
 
----
+Writing Style
+Language: 繁體中文，英文術語保留原文（osimertinib, HR, PFS, OS, ORR, EGFR, ALK 等）
+Every clinical claim must cite trial name + author + journal + DOI
+Tables: use Markdown tables for comparative data (trial vs control arm)
+Numbers: always include HR, CI, p-value when available
+Avoid vague superlatives; every "significant" needs a number
 
-## Writing Style
-
-- Language: **繁體中文**，英文術語保留原文（T-DXd, HR, PFS, iDFS 等）
-- Every clinical claim must cite trial name + author + journal + DOI
-- Tables: use Markdown tables for comparative data (trial vs control arm)
-- Numbers: always include HR, CI, p-value when available
-- Avoid vague superlatives; every "significant" needs a number
-
----
-
-## Data Pipeline
-
+Data Pipeline
 Run in order before writing:
 
-```bash
 uv run python main.py scrape          # OncDaily + OncLive + ESMO news
-uv run python main.py journals        # JCO CrossRef (keyword pre-screened)
-```
-
-For full pipeline (including Twitter if credentials available):
-
-```bash
-uv run python main.py run
-```
+uv run python main.py journals        # CrossRef journal articles
 
 Cached data locations:
-- `data/webscrape_cache.json` — web news articles
-- `data/journals_cache.json` — CrossRef journal articles (pre-screened, not yet final-filtered)
 
-**CrossRef filtering note:** The Python fetcher applies a keyword pre-screen only (broad net).
-When writing the report, read `data/journals_cache.json` and **filter in-session** — discard any
-article whose primary topic is not breast cancer (e.g. gastroesophageal articles that share HER2).
-Only include articles confirmed breast-cancer-relevant in the `## 文獻速報` section.
+data/webscrape_cache.json — web news articles
+data/journals_cache.json — CrossRef journal articles
 
----
+CrossRef filtering note: When writing the report, read data/journals_cache.json and filter in-session — discard any article whose primary topic is not thoracic oncology or critical care. Only include articles confirmed relevant in the 文獻速報 section.
 
-## 蜥蜴LLM 點評 Section
+Key Trials to Track (2026)
+肺癌：
+- LAURA — osimertinib stage III EGFR+ 鞏固治療
+- MARIPOSA-2 — amivantamab + lazertinib vs platinum（osimertinib 進展後）
+- FLAURA3 — osimertinib + chemo vs osimertinib 一線
+- TROPION-Lung08 — Dato-DXd + pembrolizumab 一線非鱗 NSCLC
+- DESTINY-Lung03 — T-DXd 在 HER2 突變 NSCLC
+- CodeBreaK 200 — sotorasib vs docetaxel KRAS G12C 二線
+- KRYSTAL-12 — adagrasib vs docetaxel KRAS G12C 二線
 
-Use `mcp__openevidence__oe_ask` with a prompt like:
+重症：
+- PANTHER — subphenotype 導向 ARDS 治療
+- PROSPECT — prone positioning + NMB 在中度 ARDS
 
-```
-Based on the following breast cancer findings from this week, classify each as:
-- Practice-changing (changes standard of care NOW)
-- Hypothesis-generating (promising but needs confirmation)
-- Context-dependent (changes practice for specific subgroup only)
+After Writing
+Check word count: report should be 2000–6000 words
+Verify every table has header separators (|---|---|)
+Commit: git add reports/YYYY-WNN.md && git commit -m "report: YYYY-WNN"
+Push → GitHub Action auto-publishes to Wiki
 
-[list findings with trial names and key numbers]
-```
-
-Extract result with: `result.extracted_answer_raw`
-
----
-
-## After Writing
-
-1. Check word count: report should be 3000–8000 words
-2. Verify every table has header separators (`|---|---|`)
-3. Run `uv run python main.py report` if auto-generating from DB
-4. Commit: `git add reports/YYYY-WNN.md && git commit -m "report: YYYY-WNN"`
-5. Push → GitHub Action auto-publishes to Wiki
-
----
-
-## Duplicate-Avoidance Checklist
-
+Duplicate-Avoidance Checklist
 Before finalising, cross-check against the previous report:
 
-```bash
 PREV=$(ls reports/ -t | head -2 | tail -1)
-# Check trial names
-grep -E "DESTINY-Breast|ASCENT|NATALEE|monarchE|VIKTORIA|EMBER|TROPION|INAVO|SERENA" reports/$PREV
-# Check HR/PFS numbers — if same numbers appear, it's a repeat
-grep -E "HR [0-9]|PFS [0-9]|iDFS [0-9]|ORR [0-9]" reports/$PREV | head -20
-```
+grep -E "KEYNOTE|IMpower|FLAURA|LAURA|MARIPOSA|TROPION|PANTHER|CodeBreaK|KRYSTAL" reports/$PREV
+grep -E "HR [0-9]|PFS [0-9]|OS [0-9]|ORR [0-9]" reports/$PREV | head -20
 
 Rules:
-- Same trial + same numbers → **delete the section**
-- Same trial + new data (updated follow-up, subgroup, approval) → keep with `[更新]` tag
-- Brand new trial → include normally
+Same trial + same numbers → delete the section
+Same trial + new data (updated follow-up, subgroup, approval) → keep with [更新] tag
+Brand new trial → include normally
+
+Claude.ai 手動使用 Prompt（方案一：無 API）
+每週把 data/webscrape_cache.json 的內容貼到 Claude.ai，使用以下 prompt：
 
 ---
+你是胸腔科 / 肺癌 / 重症的醫學文獻整理助理。
+以下是本週自動抓取的文章清單，請整理成繁體中文週報。
 
-## Switching to Another Cancer Type
+格式要求：
+1. 試驗名稱（若有）
+2. 主要結果（含 HR、PFS、OS、ORR 數字，附 95% CI）
+3. 臨床意義：對目前 NCCN / ESMO / ATS guideline 的影響
+4. 適用族群：ECOG、驅動基因、PD-L1、分期
+5. 本週無新資料的章節寫「本週無新訊號」
 
-See `README.md` → "如何切換至其他癌種" for step-by-step instructions (DLBCL example included).
+語言：繁體中文，藥名 / 試驗名 / 基因名保留英文原文。
+
+[貼上 webscrape_cache.json 內容]
+---
